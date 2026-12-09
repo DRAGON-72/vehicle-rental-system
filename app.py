@@ -23,16 +23,18 @@ DATE_FMT         = "%Y-%m-%d"
 
 
 # ---------- File helpers (unchanged logic) ----------
-def init_all():
-    init_file(VEHICLES, V_FIELDS)
-    init_file(CUSTOMERS, C_FIELDS)
-    init_file(RENTALS, R_FIELDS)
 
-init_all()
+
+
 def init_file(filename, fields):
     if not os.path.exists(filename):
         with open(filename, "w", newline="") as f:
             csv.DictWriter(f, fieldnames=fields).writeheader()
+def init_all():
+    init_file(VEHICLES, V_FIELDS)
+    init_file(CUSTOMERS, C_FIELDS)
+    init_file(RENTALS, R_FIELDS)
+init_all()
 
 def read_csv(filename):
     try:
